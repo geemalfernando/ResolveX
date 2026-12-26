@@ -14,6 +14,7 @@ from sklearn.pipeline import make_pipeline
 
 from backend.app import checks
 from backend.app.aggregator.aggregator import run_aggregator
+from backend.app.auth import AuthPrincipal, current_user
 from backend.app.main import app
 from backend.app.ml.fault_model import FEATURES, FaultModel, fault_model
 from backend.app.models import AggregatorInput, Case, CheckName, CreateCaseRequest
@@ -191,7 +192,7 @@ class InferenceTests(unittest.TestCase):
 
     def test_startup_loads_once_and_status_reports_actual_state(self):
         with patch("backend.app.main.settings.fault_model_path", str(self.path)), patch("backend.app.ml.fault_model.joblib.load", wraps=joblib.load) as load:
-            with TestClient(app) as client:
+            with patch.dict(app.dependency_overrides, {current_user: lambda: AuthPrincipal(user_id="u", email=None, role="admin")}), TestClient(app) as client:
                 self.assertTrue(client.get("/api/model/status").json()["fault_model_loaded"])
                 for _ in range(2):
                     response = client.post("/aggregator/run", json=payload_for().model_dump(mode="json"))
