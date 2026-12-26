@@ -1,13 +1,14 @@
-fastapi==0.115.0
-uvicorn[standard]==0.30.6
-pydantic==2.11.7
-pydantic-settings==2.5.2
-supabase==2.31.0
-python-dotenv==1.0.1
-google-genai==0.3.0
-python-multipart==0.0.9
-httpx==0.27.2
+fastapi==0.168.5
+uvicorn[standard]==0.58.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+supabase==2.34.3
+python-dotenv==1.2.5
+google-genai==3.12.0
+python-multipart==0.0.37
+httpx==0.28.1
 pandas==2.2.3
+# The saved models only load safely with the versions they were trained on. Train again before changing these.
 scikit-learn==1.5.2
 joblib==1.4.2
 numpy==2.1.3
