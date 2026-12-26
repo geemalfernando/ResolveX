@@ -11,6 +11,7 @@ import joblib
 import pandas as pd
 from fastapi.testclient import TestClient
 
+from backend.app.auth import AuthPrincipal, current_user
 from backend.app.main import app
 from backend.app.ml.dataset_config import ETA_FEATURES, FAULT_FEATURES, MODEL_DIR, PROCESSED_DIR
 from backend.app.ml.eta_model import eta_model
@@ -42,7 +43,7 @@ class TrainedModelTests(unittest.TestCase):
     def test_original_moderate_rider_auto_refunds_when_claim_risk_is_low(self):
         from backend.app import checks
         from backend.app.models import AggregatorInput
-        with TestClient(app) as client:
+        with patch.dict(app.dependency_overrides, {current_user: lambda: AuthPrincipal(user_id="u", email=None, role="admin")}), TestClient(app) as client:
             case = case_for("RIDER")
             case.zone_snapshot.average_delay_minutes = 0
             payload = AggregatorInput(case=case, check_results=checks.run_all(case))

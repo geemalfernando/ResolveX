@@ -4,13 +4,14 @@ Handy for testing individual checks while wiring up the frontend or the Gemini k
 
 from __future__ import annotations
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 
 from .. import checks as check_registry
+from ..auth import require_roles
 from ..case_builder import build_case
 from ..models import CaseTrigger, CheckResult
 
-router = APIRouter(prefix="/checks", tags=["checks"])
+router = APIRouter(prefix="/checks", tags=["checks"], dependencies=[Depends(require_roles("ops", "admin"))])
 
 
 @router.get("/{order_id}", response_model=list[CheckResult])
