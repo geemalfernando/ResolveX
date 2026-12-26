@@ -20,7 +20,9 @@ jobs:
           cache-dependency-path: backend/requirements.txt
       - run: pip install -r backend/requirements.txt pytest
       - name: Known vulnerabilities in packages
-        run: pipx run pip-audit==2.10.1 -r backend/requirements.txt
+        run: |
+          pip freeze > /tmp/installed.txt
+          pipx run pip-audit==2.10.1 -r /tmp/installed.txt --no-deps --disable-pip
       # Two end-to-end tests need a Supabase project and credentials, so they are skipped here.
       - run: >-
           python -m pytest -q backend/tests
